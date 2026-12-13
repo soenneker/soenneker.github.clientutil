@@ -46,6 +46,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.GitHub.Client.Http" Version="11.0.1619" />
-        <PackageReference Include="Soenneker.GitHub.OpenApiClient" Version="11.0.332" />
+        <PackageReference Include="Soenneker.GitHub.OpenApiClient" Version="11.0.333" />
     </ItemGroup>
 </Project>
