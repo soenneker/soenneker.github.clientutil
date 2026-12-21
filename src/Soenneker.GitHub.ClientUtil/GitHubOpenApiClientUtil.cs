@@ -14,6 +14,7 @@ namespace Soenneker.GitHub.ClientUtil;
 /// <inheritdoc cref="IGitHubOpenApiClientUtil" />
 public sealed class GitHubOpenApiClientUtil : IGitHubOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<GitHubOpenApiClient> _client;
 
     public GitHubOpenApiClientUtil(IGitHubHttpClient httpClientUtil)
@@ -26,7 +27,7 @@ public sealed class GitHubOpenApiClientUtil : IGitHubOpenApiClientUtil
         var httpClientUtil = (IGitHubHttpClient)state;
         HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
 
-        var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+        var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
         return new GitHubOpenApiClient(requestAdapter);
     }
